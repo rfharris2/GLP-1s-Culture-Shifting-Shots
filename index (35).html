@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GLP-1s - Culture Shifting Shots</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      background-color: #f4f1ea;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      color: #2b2b2b;
+    }
+
+    .banner {
+      box-sizing: border-box;
+      background-color: #1a3a5c;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      padding: 40px 20px;
+      margin-bottom: 30px;
+    }
+
+    .banner h1 {
+      color: #ffffff;
+      text-align: center;
+      margin: 0;
+    }
+
+    .featured {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      margin-bottom: 0;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      padding: 0 60px;
+      box-sizing: border-box;
+    }
+
+    .featured img {
+      width: 20%;
+      border: 1px solid #ccc;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .featured-text {
+      flex: 1;
+    }
+
+    .featured-text h2 {
+      margin-top: 0;
+    }
+
+    .featured-text p {
+      color: #444;
+      line-height: 1.6;
+      text-align: justify;
+      font-size: 19px;
+    }
+
+    .rule-section {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      margin-bottom: 40px;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      padding: 0 60px;
+      box-sizing: border-box;
+    }
+
+    .rule-section-spacer {
+      width: 20%;
+      flex-shrink: 0;
+    }
+
+    .rule-section-text {
+      flex: 1;
+    }
+
+    .rule-section-text h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .rule-section-text p {
+      color: #444;
+      line-height: 1.6;
+      text-align: justify;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .testimonials-heading {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      box-sizing: border-box;
+      padding: 0 40px;
+      margin-top: 0;
+      margin-bottom: 10px;
+      text-align: center;
+      font-size: 22px;
+      color: #1a3a5c;
+    }
+
+    .testimonials-heading span {
+      font-weight: normal;
+      font-style: italic;
+      color: #2c5f94;
+    }
+
+    /* Scrolling testimonial strip */
+    .testimonials {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      box-sizing: border-box;
+      overflow: hidden;
+      padding: 14px 0;
+      margin-bottom: 25px;
+      background: rgba(26, 58, 92, 0.08);
+      border-top: 1px solid rgba(26, 58, 92, 0.2);
+      border-bottom: 1px solid rgba(26, 58, 92, 0.2);
+    }
+
+    .testimonial-track {
+      display: flex;
+      width: max-content;
+      animation: testimonial-scroll 60s linear infinite;
+    }
+
+    .testimonials:hover .testimonial-track {
+      animation-play-state: paused;
+    }
+
+    .testimonial {
+      flex: 0 0 auto;
+      width: 340px;
+      margin-right: 24px;
+      box-sizing: border-box;
+      background: #ffffff;
+      border-left: 4px solid #3f7fbd;
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      font-style: italic;
+      box-shadow: 1px 1px 5px rgba(0,0,0,0.12);
+    }
+
+    .testimonial cite {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-weight: bold;
+      font-size: 13px;
+      color: #1a3a5c;
+    }
+
+    @keyframes testimonial-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .testimonials { overflow-x: auto; }
+      .testimonial-track { animation: none; }
+    }
+
+    /* Arrow with the four category labels */
+    .category-arrow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      padding: 0 40px;
+      box-sizing: border-box;
+      margin-bottom: 25px;
+    }
+
+    .category-arrow::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 6px;
+      right: 6px;
+      background: linear-gradient(to right, #1a3a5c, #2c5f94, #3f7fbd, #6aa5d9);
+      clip-path: polygon(45px 0, calc(100% - 45px) 0, 100% 50%, calc(100% - 45px) 100%, 45px 100%, 0 50%);
+    }
+
+    .category-arrow span {
+      position: relative;
+      z-index: 1;
+      color: #ffffff;
+      text-align: center;
+      font-weight: bold;
+      font-size: 15px;
+      padding: 18px 10px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .category-arrow span:first-child {
+      padding-left: 40px;
+    }
+
+    /* Four columns, one per category */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      align-items: stretch;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      padding: 0 40px;
+      box-sizing: border-box;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 15px 12px 0;
+      border-radius: 10px;
+    }
+
+    .column:nth-child(1) { background: rgba(26, 58, 92, 0.22); }
+    .column:nth-child(2) { background: rgba(44, 95, 148, 0.22); }
+    .column:nth-child(3) { background: rgba(63, 127, 189, 0.22); }
+    .column:nth-child(4) { background: rgba(106, 165, 217, 0.22); }
+
+    .entry {
+      margin-bottom: 30px;
+    }
+
+    .entry img {
+      width: 100%;
+      display: block;
+      margin: 0 auto;
+      border: 1px solid #ccc;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .note {
+      background-color: #fff6b7;
+      padding: 10px 15px;
+      max-width: 280px;
+      box-sizing: border-box;
+      font-size: 14px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      font-family: 'Comic Sans MS', 'Marker Felt', sans-serif;
+      margin: 5px auto;
+      transform: rotate(-1.5deg);
+    }
+
+    .note.right {
+      margin-left: auto;
+      margin-right: 0;
+      transform: rotate(1.5deg);
+    }
+
+    .note strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .note a {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: #2b2b2b;
+    }
+
+
+    /* Access section */
+    .access {
+      width: 100vw; position: relative; left: 50%; right: 50%;
+      margin-left: -50vw; margin-right: -50vw; box-sizing: border-box;
+      margin-top: 40px; padding: 30px 40px 10px;
+      background: rgba(26, 58, 92, 0.12);
+      border-radius: 10px;
+    }
+    .access h2 { color: #1a3a5c; text-align: center; margin: 0 0 8px; }
+    .access > p { text-align: center; color: #444; font-size: 18px; max-width: 760px; margin: 0 auto 24px; }
+    .access-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+    .access-grid .entry { width: 24%; min-width: 260px; }
+
+    /* Poll */
+    .poll {
+      width: 100vw; position: relative; left: 50%; right: 50%;
+      margin-left: -50vw; margin-right: -50vw; box-sizing: border-box;
+      margin-top: 40px; padding: 40px 20px;
+      background: rgba(26, 58, 92, 0.08);
+      border-top: 1px solid rgba(26, 58, 92, 0.2);
+      border-bottom: 1px solid rgba(26, 58, 92, 0.2);
+      text-align: center;
+    }
+    .poll h2 { color: #1a3a5c; font-size: 28px; margin: 0 0 8px; }
+    .poll p { font-size: 18px; color: #444; margin: 0 0 20px; }
+    .poll-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .poll-buttons button {
+      font-family: Georgia, serif; font-size: 18px; font-weight: bold;
+      padding: 14px 30px; border: 2px solid #1a3a5c; border-radius: 40px;
+      background: #ffffff; color: #1a3a5c; cursor: pointer;
+    }
+    .poll-buttons button:hover:not(:disabled) { background: #1a3a5c; color: #ffffff; }
+    .poll-buttons button:disabled { opacity: 0.6; cursor: default; }
+    .poll-buttons button.secondary { border-style: dashed; background: transparent; font-weight: normal; }
+    .poll-results { display: none; max-width: 560px; margin: 28px auto 0; }
+    .poll-results.show { display: block; }
+    .poll-row { text-align: left; margin-bottom: 14px; font-size: 16px; }
+    .poll-bar { height: 22px; background: #ffffff; border-radius: 11px; overflow: hidden; margin-top: 4px; box-shadow: inset 0 0 0 1px rgba(26,58,92,0.25); }
+    .poll-fill { height: 100%; width: 0; background: linear-gradient(to right, #1a3a5c, #6aa5d9); transition: width 0.6s ease; }
+    .conclusion { display: none; max-width: 700px; margin: 36px auto 0; padding: 24px 28px; text-align: left; background: #ffffff; border-left: 5px solid #1a3a5c; box-shadow: 0 1px 6px rgba(0,0,0,0.12); }
+    .conclusion.show { display: block; }
+    .conclusion h3 { color: #1a3a5c; font-size: 22px; margin: 0 0 6px; }
+    .conclusion .my-vote { font-size: 18px; margin: 0 0 14px; color: #1a3a5c; }
+    .conclusion p { font-size: 17px; line-height: 1.6; color: #333; margin: 0 0 12px; text-align: left; }
+    .poll-note { font-size: 14px !important; font-style: italic; margin-top: 16px !important; }
+
+    /* Closing section */
+    .exit {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      box-sizing: border-box;
+      margin-top: 40px;
+      padding: 60px 20px 80px;
+      background: linear-gradient(to bottom, #f4f1ea, #1a3a5c);
+      text-align: center;
+    }
+
+    .exit-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .exit h2 {
+      color: #1a3a5c;
+      font-size: 30px;
+      margin: 0 0 12px;
+    }
+
+    .exit p {
+      font-size: 19px;
+      line-height: 1.7;
+      color: #2b2b2b;
+    }
+
+    .exit .exit-question {
+      font-style: italic;
+      color: #1a3a5c;
+      font-size: 22px;
+      margin: 30px 0;
+    }
+
+    .exit details {
+      margin: 40px auto 0;
+      max-width: 520px;
+    }
+
+    .exit summary {
+      display: inline-block;
+      cursor: pointer;
+      list-style: none;
+      background: #ffffff;
+      color: #1a3a5c;
+      font-weight: bold;
+      font-size: 18px;
+      padding: 14px 34px;
+      border-radius: 40px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.25);
+    }
+
+    .exit summary::-webkit-details-marker { display: none; }
+
+    .exit .had-enough-text {
+      margin-top: 30px;
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    .exit .had-enough-text p { color: #ffffff; }
+
+    .exit .had-enough-text a { color: #cfe3f7; }
+    /* ---------- Reader-friendly additions ---------- */
+    /* Zoomable screenshots */
+    .entry img { cursor: zoom-in; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(10, 20, 35, 0.88);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; box-sizing: border-box; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; box-shadow: 0 4px 24px rgba(0,0,0,0.5); background: #fff; }
+    .lightbox-close {
+      position: absolute; top: 14px; right: 18px; color: #fff; font-size: 34px;
+      background: none; border: 0; cursor: pointer; line-height: 1;
+    }
+
+    /* Collapsible notes */
+    .note-body.clamped {
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .note-toggle {
+      display: block; margin-top: 6px; padding: 0; background: none; border: 0;
+      font: inherit; font-size: 12px; font-weight: bold; color: #1a3a5c;
+      text-decoration: underline; cursor: pointer;
+    }
+
+    /* Column titles are only shown when the arrow is hidden (smaller screens) */
+    .column::before {
+      content: attr(data-title); display: none; font-weight: bold; color: #1a3a5c;
+      font-size: 17px; margin-bottom: 14px; text-align: center;
+    }
+
+    /* Tablets: two columns */
+    @media (max-width: 1000px) {
+      .category-arrow { display: none; }
+      .gallery { grid-template-columns: repeat(2, 1fr); padding: 0 24px; }
+      .column::before { display: block; }
+      .access { padding: 24px 24px 10px; }
+    }
+
+    /* Phones: one column */
+    @media (max-width: 620px) {
+      body { padding: 24px 16px; }
+      .banner h1 { font-size: 24px; }
+      .featured { flex-direction: column; padding: 0 20px; gap: 16px; }
+      .featured img { width: 55%; }
+      .featured-text p, .rule-section-text p { font-size: 17px; text-align: left; }
+      .rule-section { padding: 0 20px; }
+      .rule-section-spacer { display: none; }
+      .testimonials-heading { font-size: 18px; padding: 0 16px; }
+      .gallery { grid-template-columns: 1fr; padding: 0 14px; }
+      .note { max-width: 100%; }
+      .access-grid .entry { width: 100%; min-width: 0; }
+      .poll-buttons button { width: 100%; max-width: 340px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner">
+    <h1>GLP-1s - Culture Shifting Shots!</h1>
+  </div>
+
+  <div class="featured">
+    <img src="GLP1Magnifier.png.jpg" alt="Magnifying glass over newspaper clippings reading GLP-1, Semaglutide, and Obesity">
+    <div class="featured-text">
+      <h2>A Breakthrough, or the Next Fad?</h2>
+      <p>GLP-1s are proving they can genuinely change lives—but whether they're a lasting medical breakthrough or just the next health fad depends on factors we don't have the full picture on yet. We're still figuring out how safe they really are long-term, who can actually access them, and whether people can use them without it backfiring. Lap-Bands were sold as the perfect solution for weight loss that were going to help everyone, but a couple decades later, we know that they have less than a 20% success rate. On the other side, Viagra began its life as a simple blood pressure treatment but went on to make huge, lasting waves. What fate will GLP-1s have in the long term? My goal is that by the end of this project, I will be able to make an educated argument for one side or the other.</p>
+    </div>
+  </div>
+
+  <div class="rule-section">
+    <div class="rule-section-spacer"></div>
+    <div class="rule-section-text">
+      <h2>The Capture Rule:</h2>
+      <p>Is the GLP-1 phenomenon the beginning of a paradigm shift or are we in the middle of a fad that will eventually fade away?</p>
+      <p>My goal throughout this project is to be exposed to a variety of both scientific and anecdotal evidence to form as broad and as clear a picture as possible. If it makes a factual claim about GLP-1 outcomes (efficacy, side effects, long-term use, behavior, economics) and isn't trying to sell something, it will be worth capturing, regardless of which side it argues. Things that may almost count but don't would be advertisements for GLP-1s, anecdotes with no numbers behind them ("my cousin lost 40 pounds and felt amazing") as these are really just data points about individuals, not necessarily the trend. Think-pieces and cultural commentary ("GLP-1s and the end of diet culture") almost count but are opinions about meaning, not evidence about the drug. They may be worth capturing for the "paradigm shift" half of my question, but not as scientific evidence. I'm going to absorb as much as I can but I will refrain from capturing evidence that is explicitly biased.</p>
+    </div>
+  </div>
+
+  <!-- ===== END ENTRY TEMPLATE ===== -->
+
+  <h2 class="testimonials-heading">In Their Own Words <span>- Testimonials From GLP-1 Users and Medical Professionals</span></h2>
+
+  <div class="testimonials">
+    <div class="testimonial-track">
+
+      <!-- Set 1: add each new quote here -->
+      <div class="testimonial">
+        "I have tried a variety of diets throughout my lifetime and for the first time, I feel like I'm actually seeing true weight loss results using Wegovy."
+        <cite>48 Year Old Female</cite>
+      </div>
+      <div class="testimonial">
+        "34 months of work losing 30 pounds on my own and 70 pounds since starting a GLP1 in August 2025. This is the second time in my life I've lost 100 pounds. The medicine has made the process so much easier, and I am so thankful for it!"
+        <cite>Reddit user on Wegovy 2.4mg</cite>
+      </div>
+      <div class="testimonial">
+        "I have been taking Zepbound for 1.5 years and have lost 100 pounds, but I did not anticipate the amount of hair loss I'd experience on the meds. Not necessarily balding spots, but a significant loss in hair density."
+        <cite>Anonymous, 42, F, via BuzzFeed</cite>
+      </div>
+      <div class="testimonial">
+        "View it as a foundation, not a magic bullet. The medication is a powerful tool to reset your metabolic baseline, but permanent wellness protocols—like dialing in your sleep, managing stress, and shifting your long-term relationship with nutrition—are what lock in those results for life."
+        <cite>Matthew Miller, FNP, via <a href="https://www.healthline.com/health/drugs/what-to-expect-on-glp-1-personal-experiences#whats-your-advice" target="_blank">Healthline</a></cite>
+      </div>
+      <div class="testimonial">
+        "Ozempic made me nauseated, gave me heartburn, disrupted my sleep. It wasn't worth it. ... When I stopped the Ozempic, I slowly found myself feeling better."
+        <cite>Mara Gordon, family physician, via <a href="https://www.nhpr.org/2025-04-24/i-quit-ozempic-and-embraced-feeling-healthy-over-striving-for-thinness" target="_blank">NPR</a></cite>
+      </div>
+      <div class="testimonial">
+        "That was the first moment that I was like, holy cow, these insurance companies, they're now making medical decisions for me."
+        <cite>Meghan Lena, special education teacher, via <a href="https://www.gpb.org/news/2026/04/22/restrictions-on-obesity-drug-coverage-force-patients-pivot" target="_blank">NPR</a></cite>
+      </div>
+      <div class="testimonial">
+        "My whole world was around food. ... I stopped only because I had to pay for my tuition, and it ain't cheap."
+        <cite>Participant 2, former tirzepatide user, via <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13241945/" target="_blank">JAMA Network Open</a></cite>
+      </div>
+      <div class="testimonial">
+        "I had to actually advocate for myself to get it because it's very, very, very expensive."
+        <cite>Participant 6, tirzepatide user, via <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13241945/" target="_blank">JAMA Network Open</a></cite>
+      </div>
+      <div class="testimonial">
+        "Maybe some nausea at the beginning, but after that, everything else was fine."
+        <cite>Participant 18, semaglutide user, via <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13241945/" target="_blank">JAMA Network Open</a></cite>
+      </div>
+      <div class="testimonial">
+        "But a month after stopping, I noticed I was thinking about food constantly again. It felt like someone turned the volume back up."
+        <cite>Sarah Mathis, former GLP-1 user, via <a href="https://www.thedanielislandnews.com/news/life-after-shot-weighing-when-you-stop-obesity-injections" target="_blank">The Daniel Island News</a></cite>
+      </div>
+      <div class="testimonial">
+        "The weight loss was great, but I started having stomach problems that became difficult to ignore."
+        <cite>Liam Chen, former GLP-1 user, via <a href="https://www.thedanielislandnews.com/news/life-after-shot-weighing-when-you-stop-obesity-injections" target="_blank">The Daniel Island News</a></cite>
+      </div>
+      <!-- Add more testimonial blocks here -->
+
+      <!-- Set 2: exact copy of Set 1, needed for a seamless loop -->
+      <div class="testimonial" aria-hidden="true">
+        "I have tried a variety of diets throughout my lifetime and for the first time, I feel like I'm actually seeing true weight loss results using Wegovy."
+        <cite>48 Year Old Female</cite>
+      </div>
+      <div class="testimonial" aria-hidden="true">
+        "34 months of work losing 30 pounds on my own and 70 pounds since starting a GLP1 in August 2025. This is the second time in my life I've lost 100 pounds. The medicine has made the process so much easier, and I am so thankful for it!"
+        <cite>Reddit user on Wegovy 2.4mg</cite>
+      </div>
+      <div class="testimonial" aria-hidden="true">
+        "I have been taking Zepbound for 1.5 years and have lost 100 pounds, but I did not anticipate the amount of hair loss I'd experience on the meds. Not necessarily balding spots, but a significant loss in hair density."
+        <cite>Anonymous, 42, F, via BuzzFeed</cite>
+      </div>
+      <div class="testimonial" aria-hidden="true">
+        "View it as a foundation, not a magic bullet. The medication is a powerful tool to reset your metabolic baseline, but permanent wellness protocols—like dialing in your sleep, managing stress, and shifting your long-term relationship with nutrition—are what lock in those results for life."
+        <cite>Matthew Miller, FNP, via <a href="https://www.healthline.com/health/drugs/what-to-expect-on-glp-1-personal-experiences#whats-your-advice" target="_blank">Healthline</a></cite>
+      </div>
+      <div class="testimonial" aria-hidden="true">
+        "Ozempic made me nauseated, gave me heartburn, disrupted my sleep. It wasn't worth it. ... When I stopped the Ozempic, I slowly found myself feeling better."
+        <cite>Mara Gordon, family physician, via <a href="https://www.nhpr.org/2025-04-24/i-quit-ozempic-and-embraced-feeling-healthy-over-striving-for-thinness" target="_blank">NPR</a></cite>
+      </div>
+      <div class="testimonial" aria-hidden="true">
+        "That was the first moment that I was like, holy cow, these insurance companies, they're now making medical decisions for me."
+        <cite>Meghan Lena, special education teacher, via <a href="https://www.gpb.org/news/2026/04/22/restrictions-on-obesity-drug-coverage-force-patients-pivot" target="_blank">NPR</a></cite>
+      </div>
+      <div class="testimonial" aria-hidden="true">
+        "My whole world was around food. ... I stopped only because I had to pay for my tuition, and it ain't cheap."
+        <cite>Participant 2, former tirzepatide user, via <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13241945/" target="_blank">JAMA Network Open</a></cite>
+      </div>
+      <div class="testimonial" aria-hidden="true">
+        "I had to actually advocate for myself to get it because it's very, very, very expensive."
+        <cite>Participant 6, tirzepatide user, via <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13241945/" target="_blank">JAMA Network Open</a></cite>
+      </div>
+      <div class="testimonial" aria-hidden="true">
+        "Maybe some nausea at the beginning, but after that, everything else was fine."
+        <cite>Participant 18, semaglutide user, via <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13241945/" target="_blank">JAMA Network Open</a></cite>
+      </div>
+      <div class="testimonial" aria-hidden="true">
+        "But a month after stopping, I noticed I was thinking about food constantly again. It felt like someone turned the volume back up."
+        <cite>Sarah Mathis, former GLP-1 user, via <a href="https://www.thedanielislandnews.com/news/life-after-shot-weighing-when-you-stop-obesity-injections" target="_blank">The Daniel Island News</a></cite>
+      </div>
+      <div class="testimonial" aria-hidden="true">
+        "The weight loss was great, but I started having stomach problems that became difficult to ignore."
+        <cite>Liam Chen, former GLP-1 user, via <a href="https://www.thedanielislandnews.com/news/life-after-shot-weighing-when-you-stop-obesity-injections" target="_blank">The Daniel Island News</a></cite>
+      </div>
+      <!-- Paste the same additional blocks here, with aria-hidden="true" -->
+
+    </div>
+  </div>
+
+  <div class="category-arrow">
+    <span>The Baseline: Health and Obesity Data</span>
+    <span>Consumer Behavior</span>
+    <span>Marketing Signals</span>
+    <span>Anecdotal and Cultural</span>
+  </div>
+
+  <div class="gallery">
+
+    <!-- COLUMN 1: The Baseline: Health and Obesity Data -->
+    <div class="column" data-title="The Baseline: Health and Obesity Data">
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Price Tag</strong>
+          <a href="https://wellness.goalbmi.com/obesity-statistics-america-2026/" target="_blank">Source</a>
+          This capture shows the cost of obesity itself. I was astounded by the percentage of US Adults living with obesity (40%) and the cost associated with this medical condition ($445 billion).
+        </div>
+        <img src="GLP1Screenshot1.png" alt="Obesity Statistics in America 2026 report">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The First Dip</strong>
+          <a href="https://wellness.goalbmi.com/obesity-statistics-america-2026/" target="_blank">Source</a>
+          This capture, in my opinion, shows evidence of how the use of GLP-1s is leading to a paradigm shift. It may be too early to consider this a shift given that we only have a decline over a 4-year period.
+        </div>
+        <img src="ScreenshotGLP2.png" alt="Chart showing US adult obesity rate trend 2015-2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Up, up we go!</strong>
+          <a href="https://www.forbes.com/health/weight-loss/glp-1-statistics/" target="_blank">Source</a>
+          This Forbes Health chart shows Medicaid GLP-1 prescriptions climbing from under 1 billion in late 2018 to 8.4 billion by early 2024. That is an increase of roughly 8x in just five years. It's a striking reminder that this isn't just a story about individual choice or private insurance; taxpayer-funded healthcare is absorbing a massive and rapidly growing share of the cost.
+        </div>
+        <img src="ScreenshotGLP10.png" alt="Forbes Health chart showing Medicaid GLP-1 prescriptions rising from 999 million to 8.4 billion, 2019-2024">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>New Uses Emerge</strong>
+          <a href="https://www.pbs.org/newshour/show/as-glp-1s-reshape-america-questions-and-new-uses-emerge" target="_blank">Source</a>
+          This PBS News Hour segment, "As GLP-1s reshape America, questions and new uses emerge," is a 7-minute video report on how these drugs are changing the country and what else they might be used for. I'm capturing it as a lead for the medical side of my question, since most of my evidence so far has been economic. If it covers new treatment applications, it could speak to whether GLP-1s have staying power beyond weight loss.
+        </div>
+        <img src="ScreenshotGLP27.png" alt="PBS News Hour video: As GLP-1s reshape America, questions and new uses emerge">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Mixed Evidence, Real Lawsuits</strong>
+          <a href="https://abcnews.com/US/glp-1-users-potential-risk-rare-type-vision/story?id=136635318" target="_blank">Source</a>
+          This ABC News report covers dozens of lawsuits claiming GLP-1 makers failed to warn about a rare type of sudden vision loss, though the article itself says the evidence is mixed. It's the first capture I have about a possible serious side effect, which speaks directly to my question about long-term safety. A lawsuit is a claim rather than proof, so I'm treating this as a lead to follow rather than a settled finding.
+        </div>
+        <img src="ScreenshotGLP28.png" alt="ABC News article: What GLP-1 users should know about the potential risk of a rare type of vision loss">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>What the Eye Doctors Say</strong>
+          <a href="https://www.aao.org/newsroom/news-releases/detail/what-data-say-about-glp-1-drugs-vision-loss" target="_blank">Source</a>
+          This news release from the American Academy of Ophthalmology follows up on the vision-loss lawsuits I captured from ABC News. The AAO and a neuro-ophthalmology society reviewed the available data in May 2026 and published what the release calls the most comprehensive review of the evidence to date. This is the kind of source my Capture Rule is looking for: a medical body weighing in on a side effect instead of a lawsuit or an ad. I haven't read the full release yet, so I'll add what the review actually concluded once I do.
+        </div>
+        <img src="ScreenshotGLP30.png" alt="American Academy of Ophthalmology news release: What The Data Say About GLP-1 Drugs and Vision Loss">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Science, Start to Finish</strong>
+          <a href="https://med.stanford.edu/news/insights/2026/06/glp1s-101-weight-loss-wegovy-ozempic-zepbound-side-effects-safe-use.html" target="_blank">Source</a>
+          This Stanford Medicine explainer, "GLP-1s 101: What the science says about weight loss, side effects, safety," draws on the university's own experts to cover the basics of these drugs. It's the most direct answer so far to my questions about how safe they are long-term, and it comes from a medical school rather than a company or a consulting firm. I haven't read the full article yet, so I'll add its key findings once I do.
+        </div>
+        <img src="ScreenshotGLP35.png" alt="Stanford Medicine article: GLP-1s 101, What the science says about weight loss, side effects, safety">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Side Effect Checklist</strong>
+          <a href="https://www.goodrx.com/classes/glp-1-agonists/glp-1-side-effects" target="_blank">Source</a>
+          This GoodRx Health article, written by a pharmacist and reviewed by another, walks through what to expect from GLP-1 drugs: stomach problems, appetite changes, injection site reactions, low blood sugar, cosmetic changes and increased heart rate. It's the most current plain-language list of side effects I've captured. The caution is that GoodRx also sells weight loss treatment and drug coupons, so I'm treating it as a helpful summary rather than primary evidence.
+        </div>
+        <img src="ScreenshotGLP36.png" alt="GoodRx Health article: GLP-1 Side Effects, What to Expect with Ozempic, Zepbound, and More">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Vision Question Grows</strong>
+          <a href="https://www.womenshealthmag.com/health/a73572057/vision-loss-glp-1-study/" target="_blank">Source</a>
+          This Women's Health article reports that researchers have linked a rare vision loss condition to GLP-1s and asks whether readers should be concerned. It's the third vision-loss capture I have, after the ABC News lawsuits and the ophthalmology academy's review, so this is starting to look like a real thread rather than a one-off headline. Because it's a magazine summarizing research, I'm treating it as a lead: the next step is finding the study itself.
+        </div>
+        <img src="ScreenshotGLP33.png" alt="Women's Health article: Researchers Just Linked This Rare Vision Loss Condition to GLP-1s, Should You Be Concerned?">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Real Drug vs. Compounded Copy</strong>
+          <a href="https://www.ncoa.org/article/glp-1-medications-for-weight-loss-safety-side-effects-compounded-drugs-and-access/" target="_blank">Source</a>
+          This National Council on Aging article covers safety, side effects, compounded drugs, and access. Its key takeaways say FDA-approved GLP-1s have a proven safety and efficacy record for obesity, while compounded versions are meant for personalized needs or shortages and are not replacements for the originals. That matters for my access question: the cheap telehealth offers I captured from Forbes may include compounded products. It comes from a nonprofit and isn't selling anything.
+        </div>
+        <img src="ScreenshotGLP37.png" alt="National Council on Aging article: GLP-1 Medications for Weight Loss, Safety, Side Effects, Compounded Drugs, and Access">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Beyond Weight Loss: The Cancer Signal</strong>
+          <a href="https://www.ccjm.org/page/asco-2026/glp1-metastasis" target="_blank">Source</a>
+          This Cleveland Clinic Journal of Medicine summary covers a study presented at ASCO 2026. In a large, propensity-matched cohort across seven solid tumor types, starting a GLP-1 after a cancer diagnosis was associated with marked reductions in progression to metastatic disease. This speaks to my question about staying power, because a drug that helps in unexpected areas is how lasting breakthroughs happen. But it's an observational study presented at a conference, so it shows association rather than proof, and the authors themselves call for randomized trials.
+        </div>
+        <img src="ScreenshotGLP38.png" alt="Cleveland Clinic Journal of Medicine: GLP-1 drugs linked to reduced progression to metastasis in multiple cancer types, ASCO 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>A Review Calls It a Paradigm Shift</strong>
+          <a href="https://www.sciencedirect.com/science/article/abs/pii/S2451847626000047" target="_blank">Source</a>
+          This is the graphical abstract of a February 2026 review in the journal Obesity Medicine, "Revolutionizing obesity treatment: The emerging role of GLP-1 receptor agonists and next-generation pharmacotherapies," by a single author. It compares today's drugs with next-generation ones: semaglutide at 14.9% weight loss, tirzepatide at up to 22.5%, and the triple agonist retatrutide at about 24% in early trials. Its key takeaway literally says GLP-1s "represent a paradigm shift in obesity treatment," which is my project question answered by a journal author. But it is a review, so it summarizes existing studies and reports no new research, and it's one author's conclusion, not proof. It also isn't fully consistent with itself: its abstract reports a 14% drop in major cardiovascular events, while a highlight and this graphic say 20%. It does list the open questions I care about: long-term safety, how long to stay on treatment, weight regain after stopping, and cost. I'm treating it as expert synthesis and a lead to the underlying trials, and I haven't checked the graphic's other figures against the paper.
+        </div>
+        <img src="ScreenshotGLP56.png" alt="Graphical abstract: Revolutionizing Obesity Treatment, GLP-1 Receptor Agonists and Next-Generation Pharmacotherapies, comparing established and next-generation drugs, benefits and challenges">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>One in Eight</strong>
+          <a href="https://www.statista.com/chart/35919/key-figures-usage-and-opinion-glp-1-medication-weight-loss-drugs-in-the-united-states/" target="_blank">Source</a>
+          This Statista chart, "1 in 8 Americans Now Use GLP-1 Drugs for Weight Loss," combines two surveys. Gallup found use for weight loss rising from 5.8% of U.S. adults in early 2024 to 12.4% in mid-to-late 2025, more than double in about a year and a half. That is the strongest adoption number I have, and it speaks directly to my paradigm-shift question. The second half is a Statista survey of 1,010 adults from January and February 2026 on how people feel about the drugs. The top answer, at 13.6%, is that they are a legitimate treatment for chronic disease, while 9.2% hesitate because they think willpower should be enough. Those opinion percentages are small because 38% of respondents chose "none" and are left out of the chart, so I wouldn't read them as how most people feel. Both surveys are self-reported, and they use different samples and age ranges, so I'm comparing the two halves only as a rough picture. Statista republishes data from other sources and isn't selling a drug.
+        </div>
+        <img src="ScreenshotGLP54.png" alt="Statista chart: 1 in 8 Americans Now Use GLP-1 Drugs for Weight Loss, showing use rising from 5.8% to 12.4% and current opinions on using GLP-1 drugs">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Map Before the Drugs Settle In</strong>
+          <a href="https://www.cdc.gov/obesity/data-and-statistics/adult-obesity-prevalence-maps.html" target="_blank">CDC Adult Obesity Prevalence Maps</a>
+          This is the CDC's 2025 map of adult obesity by state. All but the District of Columbia (24.2%) had a rate of 25% or higher, 21 states plus Guam and Puerto Rico were in the 35% to under 40% range, and no state reached 40%. That's the problem GLP-1s are trying to solve, and it's the number to watch if the drugs really are a lasting shift. This map can't show an effect yet, because it's one year of data. The numbers come from a telephone survey where people report their own weight and height, so they're estimates, and California, Nevada and Mississippi show as insufficient data on the map.
+        </div>
+        <img src="ScreenshotGLP70.png" alt="CDC map of adult obesity prevalence by state, 2025, colored from 25 percent to under 40 percent, with California, Nevada and Mississippi marked insufficient data">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Fat Loss or Muscle Loss?</strong>
+          <a href="https://www.nature.com/articles/s41366-026-02088-1" target="_blank">Source</a>
+          This graphical abstract is from a 2026 systematic review and meta-analysis in the International Journal of Obesity on how GLP-1 drugs change body composition, which is the muscle-loss concern behind the iFIT ad in my Marketing Signals column. It pools 24 studies in the meta-analysis out of 36 in the full review. At 3 months, body weight fell 9%, fat mass fell 17% and lean mass fell 2%. At 6 months, weight fell 5%, fat mass fell 6% and lean mass fell 1%. At 12 months, weight fell 4% and fat and lean mass both fell 4%, so the "mostly fat" pattern doesn't hold at that point. The authors conclude the weight loss is "quality" weight loss and that no single drug was better at preserving lean mass. The caveats matter: the included studies were case-control, cohort and cross-sectional, not randomized trials, and they varied widely in design, drugs, length and how body composition was measured. Most had outcomes at 6 months, so the 12-month result rests on fewer studies. This is a medical journal, not a seller, but it is one meta-analysis and I'm treating it as a lead, not a settled answer. I couldn't open the paper itself, so I haven't confirmed the 1,032-patient figure shown in the graphic.
+        </div>
+        <img src="ScreenshotGLP60.png" alt="Graphical abstract: GLP-1 agonists and changes in body mass and composition in adults with overweight or obesity, a systematic review and meta-analysis, with 3, 6 and 12-month results">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Beyond the Scale</strong>
+          <a href="https://www.definitivehc.com/blog/glp-1-metabolic-care-trends" target="_blank">Definitive Healthcare</a>
+          This September 2026 article argues that GLP-1s will "reshape more than obesity treatment" in 2027, moving into heart, liver and kidney care. It leans on the 2024 SELECT trial, where semaglutide cut major cardiovascular events by 20%, and on liver and kidney results that are still emerging. This is the strongest "paradigm shift" evidence I've found, because a drug that treats several diseases is harder to dismiss as a weight-loss fad, and it echoes how Viagra grew beyond its first use. The article also warns that demand is straining payers, employers and pharmacies, and that many 2027 approvals are expected, not guaranteed. It comes from a company that sells healthcare data and ends with a demo request, and most of its statistics are cited from other sources, so I'd treat it as a roadmap, not proof.
+        </div>
+        <img src="ScreenshotGLP65.png" alt="Definitive Healthcare blog post by Alex Card, Sep 11, 2026: 2027 trends to watch: GLP-1s and metabolic care will reshape more than obesity treatment">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>What Happens When You Stop</strong>
+          <a href="https://newsroom.clevelandclinic.org/2026/03/12/what-happens-when-patients-stop-taking-glp-1-drugs-new-cleveland-clinic-study-reveals-real-world-insights" target="_blank">Cleveland Clinic Newsroom</a>
+          This March 2026 Cleveland Clinic release reports on 7,938 adults in Ohio and Florida who started injectable semaglutide or tirzepatide and stopped within 3 to 12 months. A year later, 45% of the obesity group kept losing or stayed the same, while 55% gained weight. On average the obesity group lost 8.4% of body weight and regained only 0.5%. This is the most hopeful answer I found to "what happens when you stop," but it's a real-world, retrospective study. Many patients restarted the drug (20%) or switched to another medication (27%), which the authors say may explain why regain was smaller than in randomized trials. It also conflicts with other analyses that find most of the weight comes back, so I treat the question as open, not settled.
+        </div>
+        <img src="ScreenshotGLP68.png" alt="Cleveland Clinic Newsroom release, March 12, 2026: What Happens When Patients Stop Taking GLP-1 Drugs? Analysis of nearly 8,000 adults found 45% keep the weight off after one year">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Other Answer: Most of It Comes Back</strong>
+          <a href="https://www.eurekalert.org/news-releases/1117755" target="_blank">EurekAlert! (University of Cambridge)</a>
+          This March 2026 release from Cambridge, published in eClinicalMedicine, pulls together trial data on what happens after people stop GLP-1 drugs. A year later they had regained about 60% of the weight they lost, and the model projects regain leveling off at 75%, which leaves roughly a quarter of the loss kept long-term. It sits right next to the Cleveland Clinic study and reaches a gloomier answer, which is why I put them together. The difference may come from method: this is a meta-analysis built on trials, where the Cleveland Clinic study tracked real patients who restarted or switched drugs. The 75% plateau is a projection, because the trial data only ran 52 weeks past stopping, and the authors say it's unclear whether the regained weight is fat or muscle.
+        </div>
+        <img src="ScreenshotGLP69.png" alt="EurekAlert news release, University of Cambridge, March 4, 2026: Patients regain weight rapidly after stopping weight loss drugs but still keep off a quarter of weight lost, with a chart of projected weight regain plateauing at 75 percent">
+      </div>
+
+    </div>
+
+    <!-- COLUMN 2: Consumer Behavior -->
+    <div class="column" data-title="Consumer Behavior">
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Reordered Cart</strong>
+          This Instagram post cites McKinsey data showing just how quickly grocery spending shifts once someone starts a GLP-1: within 6 months, purchases of chips, sweet bakery items, cookies, and soft drinks all dropped by 7-11%, while yogurt and fresh produce rose. What stands out to me is how granular this data is — it's not just "people eat less," it's a full-scale reordering of the grocery cart. This feels like strong evidence that GLP-1s are reshaping the food industry from the consumer side, not just the pharmaceutical side.
+        </div>
+        <img src="ScreenshotGLP7.png" alt="Instagram post citing McKinsey data on grocery spending changes 6 months after GLP-1 adoption">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Shelves Are Shifting</strong>
+          This article adds to the growing pile of evidence that grocery retailers themselves are having to respond to this shift — not just food manufacturers. Households with at least 1 GLP-1 user are reducing their grocery spending by 5.3% within six months of adopting the medication. It reinforces a pattern I keep seeing across my research: this isn't a story confined to pharmacies or doctor's offices, it's reaching all the way down to what's stocked on the shelf in front of you.
+        </div>
+        <img src="ScreenshotGLP11.png" alt="Checkout article headline: How GLP-1 Adoption Is Changing Supermarket Shelves">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Worst-Case Math</strong>
+          <a href="https://www.alixpartners.com/insights/102j2bv/how-grocers-can-protect-their-piece-of-a-shrinking-pie-as-glp-1-use-grows/" target="_blank">Source</a>
+          This AlixPartners analysis shows four scenarios for a hypothetical $5 billion grocer as GLP-1 adoption grows. The model ranges from a 6% spending cut (-$21m) to a total loss in customer presence (-$350m). What stands out is the warning buried in the text, grocers who don't adapt quickly enough risk not just shrinking baskets from GLP-1 users, but losing those customers' baskets entirely to competitors who do adapt.
+        </div>
+        <img src="ScreenshotGLP22.png" alt="AlixPartners chart modeling the projected financial impact of GLP-1 use across four scenarios for a $5 billion grocer">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Wall Street and Waistlines</strong>
+          <a href="https://www.cnbc.com/2025/08/26/how-glp-1s-wegovy-zepbound-are-reshaping-the-economy.html" target="_blank">Source</a>
+          This CNBC article lays out the scope of the GLP-1 economic story in a few key points: transformative effects on Wall Street and health outcomes, sweeping implications as adoption grows and new drug applications emerge, and ripple effects reaching well beyond food into retail, travel, and hospitality. It's a useful one-stop summary that ties together a lot of the individual threads I've been capturing separately.
+        </div>
+        <img src="ScreenshotGLP21.png" alt="CNBC article: A world on weight loss drugs - How GLP-1s are reshaping the economy">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>A Strategic Reset in Healthcare</strong>
+          <a href="https://www.wellsfargo.com/com/insights/how-glp1s-are-reshaping-business-of-healthcare/" target="_blank">Source</a>
+          This Wells Fargo Commercial Banking article, "How GLP-1s Are Reshaping the Business of Healthcare," argues that these drugs are forcing a strategic reset across the entire U.S. healthcare industry. Much like the FTI Consulting and PwC pieces I've already captured, this is another case of a major financial institution treating GLP-1s as a serious business disruption worth formal analysis.
+        </div>
+        <img src="ScreenshotGLP20.png" alt="Wells Fargo Commercial Banking article: How GLP-1s Are Reshaping the Business of Healthcare">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Rewriting the Rulebook</strong>
+          This FTI Consulting article, "GLP-1 Drugs Are Rewriting the Rules of Food and Beverage," comes from a major global consulting firm (not a health outlet or social media account) which tells me companies are now paying serious money for strategic advice on how to navigate this shift. When consulting firms start publishing formal insights on a topic, it's usually a sign that boardrooms are already treating it as an urgent, structural issue rather than a passing trend.
+        </div>
+        <img src="ScreenshotGLP14.png" alt="FTI Consulting article: GLP-1 Drugs Are Rewriting the Rules of Food and Beverage">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>From Molecules to Milestones</strong>
+          This PwC survey, "Business Model Reinvention: GLP-1 Trends & Impact Survey," argues that GLP-1s are forcing companies to lead through disruption and reinvent themselves. Interestingly, PwC is the same firm Ali Furman (from my Aspen Ideas entry) works for, which suggests this isn't just one person's opinion rather it's becoming an institutional viewpoint across the consulting industry.
+        </div>
+        <img src="ScreenshotGLP15.png" alt="PwC article: From molecules to milestones - Reinventing for the future of weight loss drugs">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Data that Counts</strong>
+          This diagram from "How GLP-1 Drugs Could Reshape the Economy" breaks the question down into three drivers: access (how many people can get it), duration (how long they stay on it), and persistence (whether habits stick after stopping). I like this framework because it cuts through a lot of the hype and gets at the actual uncertainty of the impact behind the wide use of GLP-1s. We won't know the real economic effect until we have answers to all three, not just the first one.
+        </div>
+        <img src="ScreenshotGLP13.png" alt="Diagram titled What Determines the Economic Effect, showing three drivers: Access, Duration, and Persistence, leading to Effect Size">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Big Food Rethinks the Playbook</strong>
+          This WSJ podcast episode, "How Big Food Is Navigating the GLP-1 Era," highlights how food companies are being forced to rethink their entire strategy. For decades, the industry leaned into sugar, salt, and flavor to drive sales — but with GLP-1s and health-conscious shopping on the rise, that playbook is being challenged. It's a good example of how this isn't just a personal health story, but one that's reshaping entire industries from the top down.
+        </div>
+        <img src="ScreenshotGLP6.png" alt="WSJ podcast The Journal episode: How Big Food Is Navigating the GLP-1 Era">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Unexpected Part</strong>
+          <a href="https://www.bcg.com/publications/2026/glp-1-consumer-behavior-shift" target="_blank">Source</a>
+          This Boston Consulting Group article, "The Unexpected Ways GLP-1s Are Transforming Consumer Behavior," is the fourth consulting-firm piece I've captured, after FTI, PwC and AlixPartners. That repetition is itself a signal: several competing firms are publishing on the same shift. BCG sells advice to the companies it's writing about, so I'm treating it as informed analysis, not independent evidence. I haven't read the full article yet, so I'll add its key findings once I do.
+        </div>
+        <img src="ScreenshotGLP40.png" alt="BCG article: The Unexpected Ways GLP-1s Are Transforming Consumer Behavior, August 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Beyond the Plate</strong>
+          <a href="https://www.fticonsulting.com/insights/articles/beyond-palate" target="_blank">Source</a>
+          This December 2026 FTI Consulting article, "Beyond the Palate: How GLP-1 Drugs Are Reshaping Apparel and Fitness," is my second FTI capture, and it moves the shift out of the grocery aisle and into the closet and the gym. It cites an FTI survey of 1,007 U.S. adults that puts GLP-1 use at more than 27% of adults, and says nearly two-thirds of users refreshed their wardrobe within six months of starting. Plus-size specialists show a 20% drop in user spending while athleisure rises 18%, and premium gyms like Life Time and Equinox gain wallet share while budget chains show no consistent change. The article's own caveats matter: its apparel market estimates are projections, much of its data is proprietary, and it says the fitness gap may reflect income, not the drugs. FTI sells advice to the industries it's writing about, so I'm treating this as informed analysis, not independent evidence. Its 27% figure is far higher than other adoption estimates I've seen, so I'm reading it as a signal of how consultants see the trend, not a settled number.
+        </div>
+        <img src="ScreenshotGLP51.png" alt="FTI Consulting article: Beyond the Palate, How GLP-1 Drugs Are Reshaping Apparel and Fitness, December 1, 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Benefits Consultant's View</strong>
+          <a href="https://www.holmesmurphy.com/blog/how-glp-1-medications-are-reshaping-consumer-behavior/" target="_blank">Source</a>
+          This November 2025 blog post by Marc Pinney, a vice president of employee benefits at the insurance and benefits firm Holmes Murphy, is a different kind of source from my consulting-firm captures: it is written for employers, and it argues that GLP-1 consumer trends matter to anyone who manages workplace health plans. It pulls together findings from other sources: households with GLP-1 users cut alcohol purchases by 1.4% (a Cornell and Numerator study), grocery spending fell 6% in the six months after adoption, and snack purchases fell 11%. The travel claim, that users favor active and wellness trips over indulgent ones, comes with no numbers. The post is hedged throughout ("may," "early," "possible"), and it is a short opinion-style blog, not a study. Most of its figures are secondhand, and the grocery numbers link to a news report that doesn't name the underlying study. It is also the oldest capture in this column, so I'm using it to show that the shift was already visible a year ago, not as proof of how big it is now.
+        </div>
+        <img src="ScreenshotGLP42.png" alt="Holmes Murphy blog post by Marc Pinney: How GLP-1 Medications Are Reshaping Consumer Behavior">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Rebalancing, Not Shrinking</strong>
+          <a href="https://www.pwc.com/us/en/industries/consumer-markets/library/glp-1-consumer-trends.html" target="_blank">Source</a>
+          This chart comes from PwC's June 2026 report, "The end of more: How GLP-1 users shop, eat, and seek support," based on a May 2026 survey of 1,063 current GLP-1 users. It splits grocery categories into buying more and buying less: 45% of users buy more fresh produce and 35% more packaged protein, while 61% buy fewer sweet snacks and 56% fewer salty ones. This is the first capture of mine that shows what users say they are buying, not only what they cut. It also qualifies my Shelves Are Shifting capture. The chart's title says the basket isn't shrinking, but PwC's own report says per-household grocery spending is down 5.5%, so the title is about what people buy, not how much they spend. These are self-reported percentages of survey respondents, not dollars, and PwC says the sample was built to compare groups, not to represent all consumers. PwC also sells advice to the companies it studies, so I'm treating this as informed analysis.
+        </div>
+        <img src="ScreenshotGLP53.png" alt="PwC chart: The basket is rebalancing, not shrinking, showing grocery categories GLP-1 users buy more and less of, from PwC's 2026 GLP-1 Usage and Attitudes Survey">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Worry About Forever</strong>
+          <a href="https://www.hartman-group.com/infographics/1612618422/the-unknown-trajectory-of-glp-1-use" target="_blank">Source</a>
+          This infographic from the food-industry research firm The Hartman Group, "The unknown trajectory of GLP-1 use," asks consumers whether they are worried about having to keep using GLP-1s in the long term. 43% of current users say yes, compared with 59% of "prospects" (people poised to try them as personal obstacles are removed) and 50% of "holdouts" (people unlikely to adopt them). Hartman's reading is that less than half of users are worried, so users either assume they will stay on the drugs or don't mind. This goes straight at the "fad or shift?" question, because staying power depends on whether people expect to stay on the drugs. The infographic gives no sample size or survey dates, and I couldn't see the full report it comes from, so I can't judge how reliable the percentages are. Hartman sells research to food companies, and the page promotes its report, so I'm treating this as informed analysis, not independent evidence.
+        </div>
+        <img src="ScreenshotGLP57.png" alt="Hartman Group infographic: The unknown trajectory of GLP-1 use, showing 43% of users, 59% of prospects and 50% of holdouts worried about having to keep using GLP-1s long term">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The News Hits Instagram</strong>
+          <a href="https://cbsnews.com/news/glp-1-drugs-food-apparel-shopping-habits" target="_blank">Source</a>
+          This Instagram post from CBS News Texas, "Are GLP-1s reshaping shopping habits?," is a teaser for a CBS News story built on research from Oxford Economics, an economic advisory firm. The post has no numbers of its own, so I went to the story it points to. It says more than 60 million Americans are expected to start using the drugs by 2030, and that households using GLP-1s cut food spending by about $500 a year on average. Oxford Economics also estimates those households spend about $200 more a year on apparel. That lines up with my grocery and apparel captures from McKinsey, PwC and FTI. These are estimates from an advisory firm, so I'm treating them as projections, not measured results. I'm capturing the post as a signal: mainstream local news is now covering GLP-1s as a spending story, not just a health one. I couldn't confirm which exact Oxford Economics report the post refers to.
+        </div>
+        <img src="ScreenshotGLP61.png" alt="CBS News Texas Instagram post: Are GLP-1s reshaping shopping habits? A new report shows how weight loss medications are impacting purchase decisions">
+      </div>
+
+    </div>
+
+    <!-- COLUMN 3: Marketing Signals -->
+    <div class="column" data-title="Marketing Signals">
+
+      <div class="entry">
+        <div class="note">
+          <strong>Marketing-Behavior Signal</strong>
+          This pop-up ad from Grüns directly targets GLP-1 users, a trend that I am beginning to see more and more. The discount is specifically framed around "I'm on a GLP-1 but I don't feel great." It's a striking example of how quickly companies are adapting their marketing to speak directly to this new consumer segment — treating GLP-1 side effects and nutrient gaps as a business opportunity rather than just a medical footnote.
+        </div>
+        <img src="ScreenshotGLP8.png" alt="Grüns discount pop-up ad targeting GLP-1 users with tailored problem options">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Marketing-Behavior Signal 2</strong>
+          This is a paid Instagram ad from Thrive Market, a grocery delivery company, titled "How to eat on GLP-1s in 2026." It's a clear sign that grocery brands aren't just reacting to changed spending habits, they're now actively running ad campaigns to court GLP-1 users specifically, treating them as a distinct and valuable customer segment worth targeting directly.
+        </div>
+        <img src="ScreenshotGLP16.png" alt="Thrive Market Instagram ad: How to eat on GLP-1s in 2026, showing a bowl of strawberries, banana, and yogurt">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>A Diet Category of Its Own</strong>
+          This is a second Thrive Market ad, this time showing their website's diet filter options and "GLP-1 Friendly" now sits as its own category right alongside long-established filters like Organic, Ketogenic, and Vegetarian. It's a small but telling detail, GLP-1 use is being treated not as a temporary medical circumstance, but as a permanent, mainstream dietary identity worth building shopping infrastructure around.
+        </div>
+        <img src="ScreenshotGLP19.png" alt="Thrive Market app showing diet filter categories including a new GLP-1 Friendly option alongside Organic, Ketogenic, and Vegetarian">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Fitness Gets a GLP-1 Pivot</strong>
+          This paid ad from iFIT, a home fitness app, promotes a strength workout plan "purpose-built" for GLP-1 users. It's another example of an established industry, fitness technology, reshaping its product and marketing specifically around people using GLP-1s. This is likely in response to concerns about muscle loss that often accompany rapid weight loss on GLP-1s.
+        </div>
+        <img src="ScreenshotGLP18.png" alt="iFIT Instagram ad: Your GLP-1 strength workout starts now, promoting a fitness plan for GLP-1 users">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Side Effects Become a Market</strong>
+          <!-- Add Source link here when you have the URL -->
+          This paid Instagram ad from a scalp specialist promotes an "Ozempic Hair Loss: The Regrowth Guide." Hair loss is a commonly reported side effect of rapid weight loss, and here it has become its own niche market. It's another example of a business forming around the effects of GLP-1 use, though as an ad it's a signal of market behavior rather than scientific evidence about the drug.
+        </div>
+        <img src="ScreenshotGLP23.png" alt="Instagram ad from askvanessaabouthair: Ozempic Hair Loss, The Regrowth Guide">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Hair Loss, Round Two</strong>
+          <!-- Add Source link here when you have the URL -->
+          This is another paid Instagram ad from a different scalp specialist, this time pitching hair vitamins to clients who "started losing hair on GLP-1." Two separate advertisers targeting the same side effect suggests hair loss is common enough to support its own cottage industry. As with the other ads, it shows market behavior rather than scientific evidence about how often hair loss actually occurs.
+        </div>
+        <img src="ScreenshotGLP24.png" alt="Instagram ad from trichologist.emunahbeauty: What I'd recommend when my clients started losing hair on GLP-1">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Now It's in My Mailbox</strong>
+          This is a two-sided Nutrafol direct-mail piece that arrived at my home address. The front asks "On a GLP-1? Your hair may have noticed," and both sides push the promo code GLPHAIR. The back adds a "use your FSA dollars before 12/31/26" pitch, and the fine print says the claims haven't been evaluated by the FDA. The earlier hair-loss ads were on social media. This is paid mail aimed at one person's address, which suggests the GLP-1 hair-loss market is big enough to justify print and postage. Like the other ads, it shows what marketers believe about GLP-1 users, not proof of how common hair loss really is.
+        </div>
+        <img src="ScreenshotGLP63.png" alt="Two sides of a Nutrafol direct-mail piece: front reads On a GLP-1? Your hair may have noticed; back reads Save 20% on clinically proven hair growth with code GLPHAIR">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Quitting is a "Lose-lose!"</strong>
+          <!-- Add Source link here when you have the URL -->
+          This page claims a Stanford dermatologist warns that quitting a GLP-1 over hair loss is a "lose-lose." It reads like news, but the "Trending Today" label, the view counter, and the product-style branding make me suspect it's an advertorial, possibly the landing page for the hair-loss ads I captured earlier. I'm keeping it because it shows how a real side effect gets turned into a sales funnel, but I wouldn't treat it as scientific evidence.
+        </div>
+        <img src="ScreenshotGLP25.png" alt="Kilgourmd.com article: A Stanford Dermatologist Warns, Quitting Your GLP-1 Because of Hair Loss Is a Lose-Lose">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Ranked by Commission</strong>
+          <a href="https://www.forbes.com/health/l/best-weight-loss-injections/" target="_blank">Source</a>
+          This Forbes Health page ranks the "best" GLP-1 weight loss providers, but it discloses that Forbes earns a commission from the offers, and I reached it through a paid search ad. It's a market signal rather than evidence: telehealth companies are competing on price, with semaglutide advertised from $69 a month. That's relevant to my question about who can actually access these drugs, but the rankings and success claims come from the sellers, so I'm not treating them as data.
+        </div>
+        <img src="ScreenshotGLP31.png" alt="Forbes Health page: Best Weight Loss Medications of 2026, ranking telehealth providers Embody and Remedy Meds with an advertiser disclosure">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>A $200 Billion Sidekick</strong>
+          <a href="https://www.grandviewresearch.com/industry-analysis/glp-1-companion-products-market-report" target="_blank">Source</a>
+          This is a July 2026 market report from Grand View Research, "GLP-1 Companion Products Market (2026-2033)." It values the global market for products aimed at people on GLP-1s at $204.8 billion in 2025, estimates $225.9 billion for 2026, and forecasts $479.0 billion by 2033, growing about 11.3% a year. "Companion products" covers protein powders and bars, fiber and probiotics, multivitamins, appetite supplements, and electrolyte and hydration drinks. North America is the largest region, with 37.8% of the market in 2025. This matches the Grüns, Thrive Market and iFIT ads in this column, which show companies selling to GLP-1 users, but the report puts a very large number on it. Two cautions: the figure is a forecast from a firm that sells market research, and the category is so broad that I can't tell how much of that spending is caused by GLP-1s. The growth chart in my screenshot also shows "XX%" placeholders, since the full 150-page report is paywalled, so I'm treating this as a market signal, not evidence.
+        </div>
+        <img src="ScreenshotGLP58.png" alt="Grand View Research GLP-1 Companion Products Market Snapshot 2026 to 2033, showing market size growing from $141.9B in 2021 to $479.0B by 2033">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Pill Forecast</strong>
+          <a href="https://dimensionmarketresearch.com/report/oral-glp-1-obesity-therapeutics-market/" target="_blank">Dimension Market Research</a>
+          This market-research page sizes only the oral GLP-1 obesity market, at $12.24 billion in 2026 and $176.78 billion by 2035, with a stated growth rate of 37.26% a year. Its drivers are the pill launches (Novo Nordisk's Wegovy pill and Lilly's orforglipron) and its restraints are high costs, reimbursement limits and strict approvals. North America holds 48.62% of the 2026 market. I'm treating this as a hype signal, not a measurement. The page is a sales pitch for a report that costs money, and the math doesn't quite work: $12.24 billion growing at 37.26% for nine years comes out near $210 billion, not $176.78 billion. Forecasts like this show how confident the industry wants to look, and they work as evidence for the "paradigm shift" side only if actual sales follow.
+        </div>
+        <img src="ScreenshotGLP64.png" alt="Dimension Market Research infographic: Global Oral GLP-1 Obesity Therapeutics Market forecast to 2035, bar chart from 12.24 to 176.78 billion dollars, with drivers, restraints, regional share and company logos">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Search Interest Is the Signal</strong>
+          <a href="https://explodingtopics.com/blog/glp-1-market" target="_blank">Exploding Topics</a>
+          This trend-data company's market roundup lists $79 billion in 2025 GLP-1 sales, a $190 billion forecast by 2035 (both Morgan Stanley), and 11% of U.S. adults taking a GLP-1 for weight loss in mid-2026 (Gallup). The detail I find most interesting is its own search data: searches for the unapproved drug retatrutide grew 3,700% between October 2024 and September 2026. That shows public attention running ahead of what's available, which fits a culture-shift story but is also how fads behave. Searches measure curiosity, not sales or usage. The page comes from a Semrush company, so I'm treating it as a roundup of other sources, not research of its own, and the estimates it collects measure different things.
+        </div>
+        <img src="ScreenshotGLP67.png" alt="Exploding Topics article section Top GLP-1 Market Statistics: 79 billion dollars in 2025 sales, 190 billion by 2035, Mounjaro 23 billion, Eli Lilly 63 percent share, 11 percent of US adults on a GLP-1, retatrutide searches up 3,700 percent">
+      </div>
+
+    </div>
+
+    <!-- COLUMN 4: Anecdotal and Cultural -->
+    <div class="column" data-title="Anecdotal and Cultural">
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Jet Fuel Surprise</strong>
+          An annual savings of $580 million on jet fuel!!! What?!?!?! This is an anecdotal capture but one I found to be quite interesting especially the comment regarding the push to evaluate our food environment.
+        </div>
+        <img src="ScreenshotGLP4.png" alt="Reddit discussion on long-term societal effects of GLP-1 adoption">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Capital Follows Cravings</strong>
+          This Instagram post argues that GLP-1s are impacting spending on fast food, soda, alcohol, and oversized apparel all at once. The author's core claim is that this money doesn't disappear, but rather its reallocated toward wellness, and eventually toward a repricing of "safe" consumer investments like fast food and soda stocks. It's one of the more ambitious arguments I've found for just how far-reaching this shift could be.
+        </div>
+        <img src="ScreenshotGLP9.png" alt="Instagram post by realryanhawkes arguing GLP-1s are draining billions from overconsumption-based industries">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Smartphone Comparison</strong>
+          This Instagram post from Aspen Ideas Health captures a quote from Ali Furman, a Partner and U.S. Consumer Markets Industry Leader at PwC, comparing the disruption of GLP-1s to that of the smartphone. She argues new brands, products, and entire industries are forming around this drug, reinforcing the idea that this is as much an economic and cultural shift as a health one.
+        </div>
+        <img src="ScreenshotGLP5.png" alt="Instagram post from Aspen Ideas Health quoting Ali Furman on GLP-1s as a technological-style disruption">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Straight from the CEO</strong>
+          This episode of The Prof G Pod features Eli Lilly's CEO discussing how GLP-1s will reshape America. This is a rare instance of hearing directly from the company profiting most from this trend, rather than an outside analyst or commentator. It's worth watching critically, since the CEO obviously has a stake in framing these drugs as a "miracle," but it's also a useful window into how the industry itself is thinking about long-term impact.
+        </div>
+        <img src="ScreenshotGLP1.png" alt="YouTube video: Eli Lilly CEO discusses How GLP-1s Will Reshape America on The Prof G Pod with Scott Galloway">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Changing your lifestyle with GLP-1s</strong>
+          This TODAY show clip features Heidi Skolnik promoting her book "Your GLP-1 Game Plan," aimed at helping people eat, move, and thrive while on weight-loss medication. It's a good example of an entirely new publishing and advice market forming around GLP-1 users. This is proof that this drug isn't just changing what people buy, it's creating brand-new careers, books, and content that didn't exist a few years ago.
+        </div>
+        <img src="ScreenshotGLP12.png" alt="TODAY show YouTube video: Expert Tips for Thriving While on GLP-1 Medications, featuring the book Your GLP-1 Game Plan by Heidi Skolnik">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>A Book for the Economy</strong>
+          <a href="https://www.booksamillion.com/p/GLP-Economy/Laura-L-Hooker/9798255317486" target="_blank">Source</a>
+          This Books-A-Million listing is for "The GLP-1 Economy: How Weight Loss Drugs Are Reshaping Consumer Behavior, Disrupting the Fashion Industry, and Redefining Global Market Dynamics" by Laura L. Hooker, a 120-page paperback published in 2026. I'm capturing it as a cultural signal, not evidence: a bookstore page is selling a product, so it fails my Capture Rule as a source of facts, and I haven't read the book. What interests me is the subtitle. Next to the Skolnik book in this column, it shows publishers treating the economic effects of GLP-1s as a topic big enough to fill a whole book. Apparel and fashion are named in the title, which matches the FTI capture in my Consumer Behavior column.
+        </div>
+        <img src="ScreenshotGLP52.png" alt="Book cover: The GLP-1 Economy by Laura L. Hooker, with a syringe, pills, a rising stock chart and a dress form">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The End of the Second Martini</strong>
+          This New York Times newsletter surveyed a dozen chefs and restaurant owners about how dining habits are changing, including the rise of the 5 p.m. reservation and the decline of the second cocktail. It's a good reminder that this shift isn't limited to grocery stores — it's reaching into restaurants and hospitality too, changing not just what people eat, but how and when they socialize around food and drink.
+        </div>
+        <img src="ScreenshotGLP17.png" alt="New York Times newsletter: Chefs sound off on GLP-1s, drinking habits and more">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>From Calories to Nutrients</strong>
+          <a href="https://www.foodnavigator.com/Article/2026/08/06/how-has-diet-culture-evolved/" target="_blank">Source</a>
+          This August 2026 FoodNavigator feature, "From calories to nutrients: How diet culture has shifted," by Augustus Bambridge-Sutton, argues that calorie counting has been "demoted" in diet culture and that people now focus on protein, macronutrients and glucose. It calls GLP-1 drugs the biggest shift, because users don't need to cut calories and instead have to make sure a reduced appetite doesn't leave them short on nutrients. A dietitian in the piece also notes that calorie figures are only estimates. This is exactly the kind of think-piece my Capture Rule says is about meaning, not evidence: it cites no data and rests on a few expert interviews, including two commercial consultancies. I'm keeping it for the "paradigm shift" half of my question, since a change in how people think about food, not just what they buy, is what a lasting shift would look like. It also connects to the iFIT and protein-focused captures in my other columns.
+        </div>
+        <img src="ScreenshotGLP59.png" alt="FoodNavigator article: From calories to nutrients, how diet culture has shifted, with an image of a shopping cart surrounded by abacuses, August 6, 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Ozempic Goes Celebrity</strong>
+          <a href="https://www.youtube.com/watch?v=_GPtQbeWW5Q&t=11s" target="_blank">Source</a>
+          This Business Insider video, "You're Being Lied To About Ozempic," opens on a tabloid article speculating about which celebrities are on the drug. I'm capturing it as a cultural signal rather than evidence, since celebrity rumors say little about how the drug actually performs. It does show how much of the public conversation runs through media attention and speculation, which may be part of why it feels like a fad or a paradigm shift depending on who you ask. I haven't watched the full video yet, so I'll update this note once I know what it argues.
+        </div>
+        <img src="ScreenshotGLP29.png" alt="Business Insider YouTube video: You're Being Lied To About Ozempic, showing a Daily Mail article about celebrities rumored to be on Ozempic">
+      </div>
+<div class="entry">
+        <div class="note">
+          <strong>The Good, The Bad & The Unexpected</strong>
+          <a href="https://www.buzzfeed.com/lily_grossinger/glp1-side-effects-july-2026" target="_blank">Source</a>
+          This BuzzFeed piece collects 24 reader stories about the good, the bad and the unexpected side effects of GLP-1s. It's the source of the Zepbound hair-loss quote in my testimonial strip. Because these are individual accounts with no study behind them, I'm treating it as a human signal, not evidence about how common any side effect is. What interests me is the mix: stories of life-changing results sit next to warnings, which is a small version of my own question.
+        </div>
+        <img src="ScreenshotGLP39.png" alt="BuzzFeed article: You Have To Be Careful, 24 Candid GLP-1 Stories About the Good, the Bad, and the Unexpected Side-Effects of Weight Loss Drugs">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Coverage Lost, Twice</strong>
+          <a href="https://www.gpb.org/news/2026/04/22/restrictions-on-obesity-drug-coverage-force-patients-pivot" target="_blank">Source</a>
+          This NPR story, republished by Georgia Public Broadcasting, follows Meghan Lena, a Massachusetts special education teacher. She lost 50 pounds in a year on Zepbound with a $30 copay, until her pharmacy benefit manager dropped it. She switched to Wegovy, and her employer's plan dropped that too, the same month her premium rose 20%. She now pays about $300 a month for a compounded version. It's one person's experience, not the trend, but the story cites GoodRx research that 12 million people lost coverage for Zepbound and 12 million for Wegovy between 2025 and 2026, and that 88% of people with coverage face some restriction. The article also includes employer-survey counterpoints, so the picture is mixed.
+        </div>
+        <img src="ScreenshotGLP48.png" alt="GPB and NPR article: Restrictions on obesity drug coverage force patients to pivot, April 22, 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Day the Coverage Ended</strong>
+          <a href="https://www.aol.com/articles/companies-tightening-belts-americans-ability-080701292.html" target="_blank">Source</a>
+          This Business Insider story, shown here on AOL, follows Kristi Turner, 47, who lost 108 pounds on Zepbound (the headline rounds it to 100). She paid a $25 copay for 10 months until her insurer ended coverage in January 2025 because she doesn't have diabetes. The only way back was a six-month program with no guarantee, so she now pays about $500 a month, and she and her husband have postponed vacations and are saving less for retirement. It's one person's experience, not the trend, but the article cites a GoodRx analysis that the number of people without commercial coverage for Wegovy rose 42% from 2025 to 2026, and that more than 16 million privately insured people have no coverage for these drugs when prescribed for weight loss.
+        </div>
+        <img src="ScreenshotGLP49.png" alt="Business Insider article on AOL: She lost 100 pounds on Zepbound, then her insurance cut her off, updated April 2, 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Something Borrowed, Something Injected</strong>
+          <a href="https://www.bostonglobe.com/2026/07/13/metro/wedding-trend-glp1-dress-weight-loss/" target="_blank">Source</a>
+          This July 2026 Boston Globe story, "The latest wedding trend? Brides are turning to GLP-1s," by Sarah Rahal, follows a New Hampshire bride who lost about 25 pounds on a GLP-1 and had to have her gown taken in. It cites a Zola survey in which 10% of couples planning 2026 weddings said they were taking a GLP-1, and more than half of those users said the wedding helped motivate the decision. The Globe's subhead says obesity specialists call GLP-1s "the newest fad," and a Mass General Brigham doctor says they were never meant as a quick cosmetic fix. The story also cites a JAMA study in which researchers posing as patients got prescriptions from 45 of 49 telehealth sites. This is the "fad" side of my question in one headline, and it sits beside the "culture shift" evidence in the rest of my columns. The bride is one person's story and the Zola numbers are a wedding company's survey, so I'm treating this as a cultural signal, not evidence of how common it is.
+        </div>
+        <img src="ScreenshotGLP62.png" alt="Boston Globe article: The latest wedding trend? Brides are turning to GLP-1s, showing a bride in a gown being fitted by a seamstress, July 13, 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>"Yikes."</strong>
+          <a href="https://nypost.com/2026/06/17/health/glp-1-users-may-be-making-a-major-weight-loss-mistake-new-study-suggests/" target="_blank">New York Post</a>
+          This is a Facebook post from New York Post Lifestyle that introduces the story with one word, "Yikes," over a close-up of a syringe going into a belly. The headline says GLP-1 users "may be making a major weight-loss mistake." As far as I can tell, the story covers a study presented at the Endocrine Society's ENDO 2026 meeting, which found that adults who lost weight on a GLP-1 cut back on physical activity. The drugs also reduce lean muscle along with fat. I'm including it because of the tone more than the science. The headline puts the blame on users, and the "Yikes" and the needle image are made to get a reaction on social media. Conference findings are early and not yet peer-reviewed, so I'm treating the study as a hint about behavior and the post as a sign of how GLP-1s get covered in the culture.
+        </div>
+        <img src="ScreenshotGLP66.png" alt="Facebook post from New York Post Lifestyle reading Yikes, with a syringe at a belly and the headline GLP-1 users may be making a major weight-loss mistake, new study suggests">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="access">
+    <h2>Who Can Actually Get It?</h2>
+    <p>Whether GLP-1s change lives for good depends on who can get them. These captures look at coverage, cost and the rules behind them.</p>
+    <div class="access-grid">
+
+      <div class="entry">
+        <div class="note">
+          <strong>Doctors Fight for Access</strong>
+          <a href="https://www.ama-assn.org/public-health/chronic-diseases/doctors-are-fighting-boost-patient-access-anti-obesity-meds" target="_blank">Source</a>
+          This June 2026 article from the American Medical Association says GLP-1s help millions manage and prevent chronic disease, but that many patients can't get them because of insurer restrictions. It notes that Medicare Part D is barred by law from covering anti-obesity drugs and that state Medicaid programs aren't required to cover them. The AMA says it will push to change that. The article has no numbers, and its proposals are policy positions, not changes that have happened. The AMA is also an advocacy group for doctors, so I'm treating it as informed advocacy. It still shows that access is built into the system's rules, not only a matter of individual choice.
+        </div>
+        <img src="ScreenshotGLP41.png" alt="AMA article: Doctors are fighting to boost patient access to anti-obesity meds, June 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Cost, Safety and Access in Context</strong>
+          <a href="https://nam.edu/news-and-insights/understanding-glp-1-drugs/" target="_blank">Source</a>
+          This January 2026 piece from the National Academy of Medicine brings together experts from UT Southwestern, the University of Colorado, the Cato Institute and the Obesity Action Coalition on what the evidence shows and how to ensure patient access, affordability and safety. It notes that these drugs are often reported to cost more than $1,000 a month. The Cato expert also floats making them available without a prescription to reduce cost. That is one expert's proposal, not a finding. The Academy is a nonprofit and isn't selling anything, so this fits my Capture Rule. I haven't read the full article yet, so I'll add its key findings once I do.
+        </div>
+        <img src="ScreenshotGLP43.png" alt="National Academy of Medicine article: Understanding GLP-1 Drugs, Cost, Safety, and Access in Context, January 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>A Temporary Door Opens</strong>
+          <a href="https://www.medicarerights.org/medicare-watch/2026/06/04/glp-1-weight-loss-drug-demonstration-begins-july-2026" target="_blank">Source</a>
+          This June 2026 article from the Medicare Rights Center explains the Medicare GLP-1 Bridge, a program that gives some people with Medicare temporary access to certain weight-loss drugs. It runs from July 1, 2026 to December 31, 2027, and the cost to patients is a $50 monthly copay. It's a change from the law I captured in the AMA piece, which bars Part D plans from covering drugs for weight loss. Because it's a time-limited pilot, access could end unless the rules change. The Medicare Rights Center is a nonprofit advocacy group, not a seller, but it does advocate, so I'm treating it as informed analysis. I haven't read the full article yet, so I'll add what it says about who qualifies once I do.
+        </div>
+        <img src="ScreenshotGLP44.png" alt="Medicare Rights Center article: GLP-1 Weight-Loss Drug Demonstration Begins July 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The $50 Fine Print</strong>
+          <a href="https://www.npr.org/2026/05/06/nx-s1-5812662/medicare-bridge-glp1-drugs-copay" target="_blank">Source</a>
+          This NPR piece, from KFF Health News and updated July 1, 2026, spells out who can get GLP-1s through the Medicare Bridge. Patients need a Part D plan and a BMI of 27 or higher with a qualifying condition, or a BMI of 35 or higher. The $50 monthly copay doesn't count toward the Part D deductible or the $2,100 out-of-pocket cap, and low-income Extra Help can't be applied to it. For comparison, cash prices typically run $149 to $699 a month. A KFF expert calls $50 "a lot of money" for someone living on a $750-a-month Social Security check. This is the data-rich counterpart to my AMA capture, from a nonprofit news source that isn't selling anything. The program ends December 31, 2027.
+        </div>
+        <img src="ScreenshotGLP45.png" alt="NPR and KFF Health News article: Some Medicare beneficiaries can now get popular obesity drugs for $50 a month, updated July 1, 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>Employers Pull Back</strong>
+          <a href="https://www.cnbc.com/2026/10/27/glp1-drug-coverage-weight-loss-options.html" target="_blank">Source</a>
+          This October 2026 CNBC article reports that employer health plans are dropping GLP-1 weight-loss coverage heading into 2027. It reports a WTW survey of employers with more than 100 workers that found 53% cover the drugs for weight loss, down from 57% in 2025, the first decline in three years. Surveys differ by sample, so the exact numbers vary. Set next to the Medicare captures, it shows access opening on one side and closing on the other. CNBC is a news outlet and isn't selling anything. I haven't read every detail of the article, so I'll add what it says about patients' 2027 options once I do.
+        </div>
+        <img src="ScreenshotGLP46.png" alt="CNBC article: GLP-1 drug coverage is being dropped by employer plans, what to know about 2027 weight-loss options, October 27, 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Retreat Picks Up Speed</strong>
+          <a href="https://www.hcamag.com/us/specialization/benefits/more-employers-are-dropping-glp-1-weight-loss-coverage-before-open-enrollment/589080" target="_blank">Source</a>
+          This September 2026 article from a human-resources trade publication reports on a Business Group on Health survey of 127 employers. The share covering GLP-1s for weight management fell from 72% in 2025 to 60% in 2026, and 14% have dropped or plan to drop the coverage by 2027, up from 10% earlier this year. Starbucks is named as stopping weight-loss coverage for benefits-eligible employees while keeping it for diabetes. Some employers keep coverage but raise BMI thresholds or add stricter criteria, and the article attributes the pullback mainly to cost. Its numbers differ from the WTW survey in my CNBC capture, so I'm reading both as a direction, not an exact figure. It's a trade publication with no product to sell.
+        </div>
+        <img src="ScreenshotGLP47.png" alt="HR Director America article: More employers are dropping GLP-1 weight loss coverage before open enrollment, share cutting or planning to cut has grown from 10% to 14%">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>The Access Gap, State by State</strong>
+          <a href="https://hmacademy.com/blog/glp1-access-gap-affordability-by-state" target="_blank">Source</a>
+          This February 2026 analysis by Andrew Reed of The Health Management Academy argues that cost, not need, limits who gets GLP-1s. It puts cash prices at about $150 to $450 a month and compares a $350 monthly price with each state's per capita income. The income burden tops 12% in Mississippi, West Virginia and Arkansas and falls below 8% in Massachusetts, Connecticut and California, and the states with the highest obesity rates tend to carry the heaviest burden. It adds that only 13 states cover GLP-1s for obesity alone, and that a survey of 1,827 adults found only about 3% could realistically pay over $250 a month. Its headline claim that as many as 48 million Americans expect to start a GLP-1 in 2026 is a projection from the authors' own survey, not actual uptake, and the page doesn't explain how it was extrapolated. The $350 figure drives the burden numbers, and the page says it isn't a universal baseline. The Academy hosts conferences for health systems and isn't selling a drug, but this is its own analysis, so I'm treating it as informed analysis. It adds a geographic layer to my coverage captures: where you live changes what access costs you.
+        </div>
+        <img src="ScreenshotGLP55.png" alt="Health Management Academy article: The GLP-1 Access Gap, Mapping Who Can Actually Afford America's Miracle Weight-Loss Drugs, published February 4, 2026">
+      </div>
+
+      <div class="entry">
+        <div class="note">
+          <strong>When the Price Pushes People Off the Map</strong>
+          <a href="https://www.pbs.org/newshour/show/high-cost-of-glp-1s-drives-some-to-seek-cheaper-unregulated-versions" target="_blank">Source</a>
+          This October 2026 PBS News Hour segment, part of its "GLP-1s: Reshaping America" series, follows people who can't afford brand-name GLP-1s. One patient's doctor quotes $1,000 to $1,500 a month, while a Medicare pilot lets eligible patients pay $50 a month, but it is set to end next year. The report says more than half of an estimated 30 million adult users find paying for the drugs difficult, and that Black Americans are almost 50% less likely than white Americans to be on obesity medications despite higher obesity rates. Others turn to compounded versions through telemedicine, where two users described a quick questionnaire with little medical review. One artist buys "research purposes only" tirzepatide powder from China, mixes it herself, and says she was "going to die" without it. The FDA warns that gray-market products are illegally sold and of unknown quality. This is the "backfiring" half of my access question: when cost closes the front door, people find side doors with unknown risks. It is a public broadcaster, not a seller, but these are individual stories, not a measure of how common the practice is. I worked from the page's transcript summary, so the figures are the report's own.
+        </div>
+        <img src="ScreenshotGLP50.png" alt="PBS News Hour video: High cost of GLP-1s drives some to seek cheaper, unregulated versions, October 6, 2026">
+      </div>
+
+      <!-- Add more access captures here -->
+
+    </div>
+  </div>
+
+  <div class="poll">
+    <h2>What do you think?</h2>
+    <p>After everything on this page: fad or culture shift?</p>
+
+    <div class="poll-buttons">
+      <button id="vote-fad" type="button">A passing fad</button>
+      <button id="vote-shift" type="button">A culture shift</button>
+      <button id="vote-undecided" type="button">Undecided</button>
+      <button id="show-results" class="secondary" type="button">Just show me the results</button>
+    </div>
+
+    <div class="poll-results" id="poll-results">
+      <div class="poll-row">
+        A passing fad: <strong id="count-fad">0</strong> (<span id="pct-fad">0</span>%)
+        <div class="poll-bar"><div class="poll-fill" id="bar-fad"></div></div>
+      </div>
+      <div class="poll-row">
+        A culture shift: <strong id="count-shift">0</strong> (<span id="pct-shift">0</span>%)
+        <div class="poll-bar"><div class="poll-fill" id="bar-shift"></div></div>
+      </div>
+      <div class="poll-row">
+        Undecided: <strong id="count-undecided">0</strong> (<span id="pct-undecided">0</span>%)
+        <div class="poll-bar"><div class="poll-fill" id="bar-undecided"></div></div>
+      </div>
+      <p class="poll-note" id="poll-msg">Unscientific, and one vote per browser.</p>
+    </div>
+
+    <div class="conclusion" id="poll-conclusion">
+      <h3>My Conclusion</h3>
+      <p class="my-vote"><strong>My vote:</strong> [A passing fad / A culture shift / Undecided]</p>
+      <p>[Write your conclusion here. Say why you voted the way you did, which captures weighed most, and what you would need to see to change your mind.]</p>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script>
+    firebase.initializeApp({
+      apiKey: "AIzaSyBlOia9N3LJQYx-b3rLeOYqwepJ16QSNZk",
+      authDomain: "glp-1s-culture-shifting-shots.firebaseapp.com",
+      databaseURL: "https://glp-1s-culture-shifting-shots-default-rtdb.firebaseio.com",
+      projectId: "glp-1s-culture-shifting-shots"
+    });
+    var db = firebase.database();
+    var CHOICES = ['fad', 'shift', 'undecided'];
+
+    function render(v) {
+      var total = 0;
+      CHOICES.forEach(function (c) { total += (v[c] || 0); });
+      CHOICES.forEach(function (c) {
+        var n = v[c] || 0;
+        var pct = total ? Math.round(n / total * 100) : 0;
+        document.getElementById('count-' + c).textContent = n;
+        document.getElementById('pct-' + c).textContent = pct;
+        document.getElementById('bar-' + c).style.width = pct + '%';
+      });
+    }
+
+    db.ref('votes').on('value', function (snap) { render(snap.val() || {}); });
+
+    function showResults() {
+      document.getElementById('poll-results').classList.add('show');
+      document.getElementById('poll-conclusion').classList.add('show');
+    }
+
+    function hasVoted() {
+      try { return localStorage.getItem('glp1-voted') === '1'; } catch (e) { return false; }
+    }
+
+    function lockButtons(msg) {
+      CHOICES.forEach(function (c) { document.getElementById('vote-' + c).disabled = true; });
+      document.getElementById('poll-msg').textContent = msg;
+    }
+
+    if (hasVoted()) {
+      lockButtons('Thanks, you already voted. Results update live.');
+      showResults();
+    }
+
+    function vote(choice) {
+      if (hasVoted()) return;
+      db.ref('votes/' + choice).transaction(function (n) { return (n || 0) + 1; })
+        .then(function () {
+          try { localStorage.setItem('glp1-voted', '1'); } catch (e) {}
+          lockButtons('Thanks for voting. Results update live.');
+          showResults();
+        })
+        .catch(function () {
+          showResults();
+          document.getElementById('poll-msg').textContent = 'Could not record your vote. Try again later.';
+        });
+    }
+
+    CHOICES.forEach(function (c) {
+      document.getElementById('vote-' + c).addEventListener('click', function () { vote(c); });
+    });
+    document.getElementById('show-results').addEventListener('click', showResults);
+  </script>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    (function () {
+      // --- Click a screenshot to enlarge it ---
+      var box = document.getElementById('lightbox');
+      var big = document.getElementById('lightbox-img');
+      function openBox(img) {
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        box.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeBox() {
+        box.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      document.querySelectorAll('.entry img').forEach(function (img) {
+        img.tabIndex = 0;
+        img.addEventListener('click', function () { openBox(img); });
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBox(img); }
+        });
+      });
+      box.addEventListener('click', closeBox);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBox(); });
+
+      // --- Shorten long sticky notes with a Read more toggle ---
+      document.querySelectorAll('.note').forEach(function (note) {
+        var kids = Array.prototype.slice.call(note.childNodes);
+        var start = 0;
+        kids.forEach(function (n, i) {
+          if (n.nodeType === 1 && (n.tagName === 'STRONG' || n.tagName === 'A')) start = i + 1;
+        });
+        var rest = kids.slice(start).filter(function (n) { return n.nodeType !== 8; });
+        var text = rest.map(function (n) { return n.textContent; }).join('').trim();
+        if (text.length < 200) return;
+        var body = document.createElement('div');
+        body.className = 'note-body clamped';
+        rest.forEach(function (n) { body.appendChild(n); });
+        note.appendChild(body);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'note-toggle';
+        btn.textContent = 'Read more';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.addEventListener('click', function () {
+          var open = body.classList.toggle('clamped') === false;
+          btn.textContent = open ? 'Show less' : 'Read more';
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        note.appendChild(btn);
+      });
+    })();
+  </script>
+
+</body>
+</html>
